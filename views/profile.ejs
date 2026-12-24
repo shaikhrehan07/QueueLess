@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - QueueLess</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body class="profile-page">
+
+    <!-- NAVBAR -->
+
+    <nav class="pf-navbar">
+
+        <a href="/" class="pf-logo">
+            QueueLess
+        </a>
+
+        <div class="pf-nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/my-tokens">My Tokens</a>
+
+            <a href="/profile" class="pf-active">
+                Profile
+            </a>
+
+            <form action="/logout" method="POST">
+
+                <button type="submit" class="pf-logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="pf-container">
+
+        <!-- PAGE HEADER -->
+
+        <div class="pf-header">
+
+            <span class="pf-label">
+                CUSTOMER ACCOUNT
+            </span>
+
+            <h1>My Profile</h1>
+
+            <p>
+                Manage your personal information and
+                account settings.
+            </p>
+
+        </div>
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        <% if (success) { %>
+
+            <div class="pf-success-message" role="status">
+
+                ✓ <%= success %>
+
+            </div>
+
+        <% } %>
+
+
+        <!-- ERROR MESSAGE -->
+
+        <% if (error) { %>
+
+            <div class="pf-error-message" role="alert">
+
+                <%= error %>
+
+            </div>
+
+        <% } %>
+
+
+        <!-- PROFILE OVERVIEW -->
+
+        <div class="pf-overview">
+
+            <div class="pf-avatar">
+
+                <%= user.name.trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map(word => word.charAt(0))
+                    .join("")
+                    .toUpperCase() %>
+
+            </div>
+
+            <div class="pf-user-info">
+
+                <h2><%= user.name %></h2>
+
+                <p><%= user.email %></p>
+
+                <span class="pf-account-badge">
+                    Customer Account
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE GRID -->
+
+        <div class="pf-grid">
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <section class="pf-card">
+
+                <div class="pf-card-header">
+
+                    <div class="pf-card-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <h2>Personal Information</h2>
+
+                        <p>Update your account details.</p>
+
+                    </div>
+
+                </div>
+
+
+                <form action="/profile/update" method="POST">
+ <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                    <div class="pf-form-group">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value="<%= user.name %>"
+                            placeholder="Enter your full name"
+                            maxlength="100"
+                            autocomplete="name"
+                            required>
+
+                    </div>
+
+
+                    <div class="pf-form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="<%= user.email %>"
+                            placeholder="Enter your email"
+                            maxlength="100"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+
+                    <div class="pf-form-group">
+
+                        <label for="profilePassword">
+                            Confirm Current Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="profilePassword"
+                            name="currentPassword"
+                            placeholder="Enter current password"
+                            autocomplete="current-password"
+                            required>
+
+                    </div>
+
+
+                    <button type="submit" class="pf-save-btn">
+
+                        Save Changes
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- CHANGE PASSWORD -->
+
+            <section class="pf-card">
+
+                <div class="pf-card-header">
+
+                    <div class="pf-card-icon">
+                        🔒
+                    </div>
+
+                    <div>
+
+                        <h2>Change Password</h2>
+
+                        <p>Keep your account secure.</p>
+
+                    </div>
+
+                </div>
+
+
+                <form action="/profile/change-password"
+                    method="POST">
+ <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                    <div class="pf-form-group">
+
+                        <label for="currentPassword">
+                            Current Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="currentPassword"
+                            name="currentPassword"
+                            placeholder="Enter current password"
+                            autocomplete="current-password"
+                            required>
+
+                    </div>
+
+
+                    <div class="pf-form-group">
+
+                        <label for="newPassword">
+                            New Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="newPassword"
+                            name="newPassword"
+                            placeholder="Enter new password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required>
+
+                    </div>
+
+
+                    <div class="pf-form-group">
+
+                        <label for="confirmPassword">
+                            Confirm New Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Confirm new password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required>
+
+                    </div>
+
+
+                    <p class="pf-password-note">
+
+                        Your password must contain at least
+                        8 characters.
+
+                    </p>
+
+
+                    <button type="submit" class="pf-password-btn">
+
+                        Update Password
+
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+
+        <!-- BACK BUTTON -->
+
+        <a href="/" class="pf-back-btn">
+
+            ← Back to Home
+
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="pf-footer">
+
+        <p>
+
+            &copy; <%= new Date().getFullYear() %>
+            QueueLess. All Rights Reserved.
+
+        </p>
+
+        <p>Skip the Line. Save Your Time.</p>
+
+    </footer>
+
+</body>
+
+</html>

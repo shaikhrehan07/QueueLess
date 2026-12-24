@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Login - QueueLess</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body class="register-page auth-mobile-page">
+    <div class="register-container">
+
+        <div class="register-card">
+
+            <!-- HEADER -->
+
+            <div class="register-header">
+
+                <div class="register-logo">
+                    Q
+                </div>
+
+                <h1>QueueLess</h1>
+
+                <h2>Welcome Back!</h2>
+
+                <p>Login to manage your queue tokens.</p>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+            <% if (typeof error !== "undefined" && error) { %>
+
+                <div class="register-error">
+                    <%= error %>
+                </div>
+
+            <% } %>
+
+
+            <!-- LOGIN FORM -->
+
+            <form action="/login" method="POST">
+                
+                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                 
+                <div class="register-form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        maxlength="100"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="register-form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="register-btn">
+                    Login
+                </button>
+
+            </form>
+
+
+            <!-- FOOTER -->
+
+            <div class="register-footer">
+
+                <p>
+                    Don't have an account?
+
+                    <a href="/register">
+                        Register
+                    </a>
+                </p>
+
+                <a href="/" class="register-back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

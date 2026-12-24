@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Tokens - QueueLess</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body class="my-tokens-page">
+
+
+    <!-- =================================
+         NAVBAR
+    ================================== -->
+
+    <nav class="mt-navbar">
+
+        <a href="/" class="mt-logo">
+            QueueLess
+        </a>
+
+        <div class="mt-nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/my-tokens" class="mt-nav-active">
+                My Tokens
+            </a>
+
+            <a href="/profile" class="customer-profile-btn">
+                My Profile
+            </a>
+
+            <form action="/logout" method="POST">
+
+                <input type="hidden"
+                       name="_csrf"
+                       value="<%= csrfToken %>">
+
+                <button type="submit" class="mt-logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =================================
+         MAIN CONTAINER
+    ================================== -->
+
+    <main class="mt-container">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="mt-header">
+
+            <span class="mt-label">
+                CUSTOMER DASHBOARD
+            </span>
+
+            <h1>My Tokens</h1>
+
+            <p>
+                Manage your active queues and view
+                your booking history.
+            </p>
+
+        </div>
+
+
+        <!-- =================================
+             SUMMARY CARDS
+        ================================== -->
+
+        <div class="mt-summary">
+
+
+            <!-- ACTIVE TOKENS -->
+
+            <div class="mt-summary-card">
+
+                <div class="mt-summary-icon mt-blue">
+                    🎟
+                </div>
+
+                <div>
+                    <p>Active Tokens</p>
+                    <h2><%= activeTokens.length %></h2>
+                </div>
+
+            </div>
+
+
+            <!-- COMPLETED TOKENS -->
+
+            <div class="mt-summary-card">
+
+                <div class="mt-summary-icon mt-green">
+                    ✓
+                </div>
+
+                <div>
+                    <p>Completed</p>
+                    <h2><%= completedCount %></h2>
+                </div>
+
+            </div>
+
+
+            <!-- SKIPPED TOKENS -->
+
+            <div class="mt-summary-card">
+
+                <div class="mt-summary-icon mt-red">
+                    !
+                </div>
+
+                <div>
+                    <p>Skipped</p>
+                    <h2><%= skippedCount %></h2>
+                </div>
+
+            </div>
+
+
+            <!-- CANCELLED TOKENS -->
+
+            <div class="mt-summary-card">
+
+                <div class="mt-summary-icon mt-purple">
+                    ✕
+                </div>
+
+                <div>
+                    <p>Cancelled</p>
+                    <h2><%= cancelledCount %></h2>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             ACTIVE TOKENS SECTION
+        ================================== -->
+
+        <section class="mt-section">
+
+            <div class="mt-section-header">
+
+                <h2>Active Tokens</h2>
+
+                <span class="mt-count">
+                    <%= activeTokens.length %> Active
+                </span>
+
+            </div>
+
+
+            <!-- NO ACTIVE TOKENS -->
+
+            <% if (activeTokens.length === 0) { %>
+
+                <div class="mt-empty">
+
+                    <div class="mt-empty-icon">
+                        🎟
+                    </div>
+
+                    <h3>No Active Tokens</h3>
+
+                    <p>
+                        You haven't joined any active queues.
+                        Explore available services to get started.
+                    </p>
+
+                    <a href="/" class="mt-explore-btn">
+                        Explore Services →
+                    </a>
+
+                </div>
+
+            <% } else { %>
+
+
+                <!-- ACTIVE TOKEN CARDS -->
+
+                <div class="mt-token-grid">
+
+                    <% activeTokens.forEach(token => { %>
+
+                        <div class="mt-token-card">
+
+
+                            <!-- CARD HEADER -->
+
+                            <div class="mt-card-header">
+
+                                <div>
+
+                                    <h3>
+                                        <%= token.business_name %>
+                                    </h3>
+
+                                    <p>
+                                        <%= token.service_name %>
+                                    </p>
+
+                                </div>
+
+
+                                <!-- TOKEN STATUS -->
+
+                                <% if (token.status === "waiting") { %>
+
+                                    <span class="mt-status mt-waiting">
+                                        Waiting
+                                    </span>
+
+                                <% } else { %>
+
+                                    <span class="mt-status mt-servicing">
+                                        Now Serving
+                                    </span>
+
+                                <% } %>
+
+                            </div>
+
+
+                            <!-- TOKEN NUMBER -->
+
+                            <div class="mt-token-number">
+
+                                <p>YOUR TOKEN</p>
+
+                                <h2>
+                                    #<%= token.token_number %>
+                                </h2>
+
+                            </div>
+
+
+                            <!-- TOKEN DETAILS -->
+
+                            <div class="mt-token-details">
+
+                                <div>
+
+                                    <span>Average Service Time</span>
+
+                                    <strong>
+                                        <%= token.avg_time %> min
+                                    </strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span>Joined At</span>
+
+                                    <strong>
+                                        <%= new Date(token.created_at)
+                                            .toLocaleTimeString("en-IN", {
+                                                hour: "2-digit",
+                                                minute: "2-digit",
+                                                hour12: true,
+                                                timeZone: "Asia/Kolkata"
+                                            }) %>
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TOKEN ACTIONS -->
+
+                            <div class="mt-token-actions">
+
+
+                                <!-- TRACK TOKEN -->
+
+                                <a
+                                    href="/queue/status/<%= token.queue_id %>/<%= token.token_number %>"
+                                    class="mt-track-btn"
+                                >
+                                    Track Token →
+                                </a>
+
+
+                                <!-- CANCEL TOKEN -->
+
+                                <% if (token.status === "waiting") { %>
+
+                                    <form
+                                        action="/queue/cancel/<%= token.token_id %>"
+                                        method="POST"
+                                        class="mt-cancel-form"
+                                        data-confirm="Are you sure you want to cancel this token? You will lose your current position in the queue."
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="_csrf"
+                                            value="<%= csrfToken %>"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="mt-cancel-btn"
+                                        >
+                                            Cancel Token
+                                        </button>
+
+                                    </form>
+
+                                <% } %>
+
+                            </div>
+
+                        </div>
+
+                    <% }); %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+
+        <!-- =================================
+             BOOKING HISTORY
+        ================================== -->
+
+        <section class="mt-section">
+
+            <div class="mt-section-header">
+
+                <h2>Booking History</h2>
+
+                <span class="mt-count">
+
+                    <%= historyTokens.length %> Records
+
+                </span>
+
+            </div>
+
+
+            <!-- EMPTY HISTORY -->
+
+            <% if (historyTokens.length === 0) { %>
+
+                <div class="mt-empty">
+
+                    <div class="mt-empty-icon">
+                        📋
+                    </div>
+
+                    <h3>No Booking History</h3>
+
+                    <p>
+                        Your completed and skipped tokens
+                        will appear here.
+                    </p>
+
+                </div>
+
+            <% } else { %>
+
+
+                <!-- HISTORY TABLE -->
+
+                <div class="mt-table-wrapper">
+
+                    <table class="mt-history-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Business</th>
+
+                                <th>Service</th>
+
+                                <th>Token</th>
+
+                                <th>Date & Time</th>
+
+                                <th>Status</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% historyTokens.forEach(token => { %>
+
+                                <tr>
+
+
+                                    <!-- BUSINESS -->
+
+                                    <td>
+
+                                        <strong>
+                                            <%= token.business_name %>
+                                        </strong>
+
+                                    </td>
+
+
+                                    <!-- SERVICE -->
+
+                                    <td>
+                                        <%= token.service_name %>
+                                    </td>
+
+
+                                    <!-- TOKEN NUMBER -->
+
+                                    <td>
+
+                                        <span class="mt-history-token">
+
+                                            #<%= token.token_number %>
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- DATE AND TIME -->
+
+                                    <td>
+
+                                        <div class="mt-history-date">
+
+                                            <%= new Date(token.created_at)
+                                                .toLocaleDateString("en-IN", {
+                                                    day: "numeric",
+                                                    month: "short",
+                                                    year: "numeric",
+                                                    timeZone: "Asia/Kolkata"
+                                                }) %>
+
+                                        </div>
+
+                                        <small>
+
+                                            <%= new Date(token.created_at)
+                                                .toLocaleTimeString("en-IN", {
+                                                    hour: "2-digit",
+                                                    minute: "2-digit",
+                                                    hour12: true,
+                                                    timeZone: "Asia/Kolkata"
+                                                }) %>
+
+                                        </small>
+
+                                    </td>
+
+
+                                    <!-- STATUS -->
+
+                                    <td>
+
+                                        <% if (token.status === "completed") { %>
+
+                                            <span class="mt-status mt-completed">
+                                                Completed
+                                            </span>
+
+                                        <% } else if (token.status === "skipped") { %>
+
+                                            <span class="mt-status mt-skipped">
+                                                Skipped
+                                            </span>
+
+                                        <% } else if (token.status === "cancelled") { %>
+
+                                            <span class="mt-status mt-cancelled">
+                                                Cancelled
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+
+                                    <!-- VIEW DETAILS -->
+
+                                    <td>
+
+                                        <a
+                                            href="/queue/status/<%= token.queue_id %>/<%= token.token_number %>"
+                                            class="mt-view-btn"
+                                        >
+
+                                            View Details →
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }); %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+
+        <!-- BACK TO HOME -->
+
+        <a href="/" class="mt-back-btn">
+
+            ← Back to Home
+
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="mt-footer">
+
+        <p>
+            &copy; <%= new Date().getFullYear() %>
+            QueueLess. Wait Less, Live More.
+        </p>
+
+    </footer>
+
+
+    <!-- EXTERNAL JAVASCRIPT -->
+
+    <script src="/js/confirmations.js" defer></script>
+
+</body>
+
+</html>

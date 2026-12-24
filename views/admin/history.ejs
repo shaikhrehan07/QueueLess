@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Token History - QueueLess</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+
+<body class="admin-page admin-management-mobile">
+
+    <!-- NAVBAR -->
+
+    <nav class="admin-navbar">
+
+        <div class="admin-logo">
+            QueueLess
+            <span>Admin</span>
+        </div>
+
+
+        <div class="admin-nav-links">
+
+            <a href="/admin/dashboard">
+                Dashboard
+            </a>
+
+            <form action="/admin/logout"
+      method="POST"
+      class="admin-logout-form">
+
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <button type="submit" class="logout-link">
+        Logout
+    </button>
+
+</form>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="admin-container history-page">
+
+        <!-- HEADER -->
+
+        <div class="dashboard-header">
+
+            <p class="dashboard-label">
+                QUEUE MANAGEMENT
+            </p>
+
+            <h1>
+                Token History
+            </h1>
+
+            <p class="dashboard-subtitle">
+                View the complete history of tokens for this queue.
+            </p>
+
+        </div>
+
+
+        <!-- HISTORY CARD -->
+
+        <div class="history-card">
+
+            <div class="history-card-header">
+
+                <div>
+
+                    <h2>
+                        Token Records
+                    </h2>
+
+                    <p>
+                        All tokens are listed from newest to oldest.
+                    </p>
+
+                </div>
+
+                <span class="record-count">
+                    <%= tokens.length %> Tokens
+                </span>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                TOKEN
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                            <th>
+                                CREATED AT
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <% tokens.forEach(token => { %>
+
+                            <tr>
+
+                                <td class="token-number">
+
+                                    #<%= token.token_number %>
+
+                                </td>
+
+
+                                <td>
+
+                                    <% if (token.status === "waiting") { %>
+
+                                        <span class="status-badge waiting">
+                                            Waiting
+                                        </span>
+
+                                    <% } else if (token.status === "servicing") { %>
+
+                                        <span class="status-badge servicing">
+                                            Servicing
+                                        </span>
+
+                                    <% } else if (token.status === "completed") { %>
+
+                                        <span class="status-badge completed">
+                                            Completed
+                                        </span>
+
+                                    <% } else if (token.status === "skipped") { %>
+
+                                        <span class="status-badge skipped">
+                                            Skipped
+                                        </span>
+
+                                    <% } else if (token.status === "cancelled") { %>
+
+                                        <span class="status-badge cancelled">
+                                            Cancelled
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+
+                                <td class="created-time">
+
+    <%= new Date(token.created_at).toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Kolkata"
+    }) %>
+
+</td>
+
+                            </tr>
+
+                        <% }) %>
+
+
+                        <% if (tokens.length === 0) { %>
+
+                            <tr>
+
+                                <td colspan="3" class="empty-history">
+
+                                    No tokens have been generated yet.
+
+                                </td>
+
+                            </tr>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- BACK BUTTON -->
+
+            <div class="history-footer">
+
+                <a
+                    href="/admin/dashboard"
+                    class="back-dashboard-btn"
+                >
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Queue Status - QueueLess</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body class="customer-queue-page">
+
+    <!-- =================================
+         NAVBAR
+    ================================== -->
+
+    <nav class="customer-navbar">
+
+        <div class="customer-logo">
+            QueueLess
+        </div>
+
+        <div class="customer-nav-actions">
+
+            <a href="/">Home</a>
+
+            <a href="/my-tokens"
+               class="customer-my-tokens-btn">
+                My Tokens
+            </a>
+
+            <a href="/profile"
+               class="customer-profile-btn">
+                My Profile
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="customer-container"
+          id="queuePage"
+          data-token="<%= token %>"
+          data-queue-id="<%= queue.id %>">
+
+
+        <!-- HEADER -->
+
+        <div class="customer-header">
+
+            <span class="live-badge" id="liveBadge">
+                ● LIVE QUEUE
+            </span>
+
+            <h1 id="pageHeading">
+                Your Queue Status
+            </h1>
+
+            <p>
+                <%= queue.service_name %>
+            </p>
+
+        </div>
+
+
+        <!-- YOUR TOKEN -->
+
+        <div class="my-token-card">
+
+            <p>YOUR TOKEN</p>
+
+            <h2>
+                #<%= token %>
+            </h2>
+
+            <span id="tokenNote">
+                Please keep this page open
+            </span>
+
+        </div>
+
+
+        <!-- QUEUE STATISTICS -->
+
+        <div class="queue-stats">
+
+
+            <!-- CURRENT TOKEN -->
+
+            <div class="queue-stat-card">
+
+                <div class="stat-icon blue">
+                    #
+                </div>
+
+                <p>NOW SERVING</p>
+
+                <h2 id="currentToken">
+                    —
+                </h2>
+
+            </div>
+
+
+            <!-- PEOPLE AHEAD -->
+
+            <div class="queue-stat-card">
+
+                <div class="stat-icon orange">
+                    👥
+                </div>
+
+                <p>PEOPLE AHEAD</p>
+
+                <h2 id="peopleAhead">
+                    —
+                </h2>
+
+            </div>
+
+
+            <!-- ESTIMATED WAIT -->
+
+            <div class="queue-stat-card">
+
+                <div class="stat-icon green">
+                    ⏱
+                </div>
+
+                <p>ESTIMATED WAIT</p>
+
+                <h2 id="estimatedWait">
+                    —
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUEUE STATUS MESSAGE -->
+
+        <div id="queueMessage"
+             class="queue-message"
+             role="status"
+             aria-live="polite">
+
+            <strong>
+                Loading queue status...
+            </strong>
+
+            <span>
+                Please wait a moment.
+            </span>
+
+        </div>
+
+
+        <!-- LIVE UPDATE -->
+
+        <div class="live-update" id="liveUpdate">
+
+            <span class="live-dot"></span>
+
+            Connecting to live queue...
+
+        </div>
+
+
+        <!-- BACK BUTTON -->
+
+        <a href="/"
+           class="customer-back-btn"
+           id="backButton">
+
+            ← Back to Home
+
+        </a>
+
+    </main>
+
+
+    <!-- =================================
+         EXTERNAL JAVASCRIPT
+    ================================== -->
+
+    <script src="/js/queue.js" defer></script>
+
+</body>
+
+</html>

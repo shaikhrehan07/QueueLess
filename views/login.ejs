@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login - QueueLess</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+
+<body class="login-page auth-mobile-page">
+
+    <div class="login-wrapper">
+
+        <!-- LOGIN CARD -->
+
+        <div class="login-card">
+
+            <!-- LOGO -->
+
+            <div class="login-logo">
+                QueueLess
+            </div>
+
+            <p class="login-admin">
+                ADMIN PANEL
+            </p>
+
+
+            <!-- HEADING -->
+
+            <h1>
+                Welcome Back
+            </h1>
+
+            <p class="login-subtitle">
+                Sign in to manage your queues.
+            </p>
+
+
+            <!-- LOGIN FORM -->
+<% if (typeof error !== "undefined" && error) { %>
+
+    <div class="admin-login-error" role="alert">
+
+        <span>⚠</span>
+
+        <p><%= error %></p>
+
+    </div>
+
+<% } %>
+            <form
+                action="/admin/login"
+                method="POST"
+                class="login-form"
+            >
+             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="admin@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                >
+                    Sign In
+                </button>
+
+            </form>
+
+
+            <!-- FOOTER -->
+
+            <div class="login-footer">
+
+                <a href="/">
+                    ← Back to QueueLess
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SIDE TEXT -->
+
+        <div class="login-info">
+
+            <div class="login-info-content">
+
+                <div class="login-icon">
+                    Q
+                </div>
+
+                <h2>
+                    Manage Your Queue
+                </h2>
+
+                <p>
+                    Control your services, call the next customer,
+                    skip tokens and view queue history from one place.
+                </p>
+
+                <div class="login-features">
+
+                    <div>
+                        ✓ Real-time queue management
+                    </div>
+
+                    <div>
+                        ✓ Token tracking
+                    </div>
+
+                    <div>
+                        ✓ Queue history
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

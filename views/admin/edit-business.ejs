@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Business - QueueLess</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="admin-page admin-management-mobile">
+
+    <!-- NAVBAR -->
+
+    <nav class="admin-navbar">
+
+        <div class="admin-logo">
+            QueueLess
+            <span>Admin</span>
+        </div>
+
+        <div class="admin-nav-links">
+            <a href="/admin/dashboard">Dashboard</a>
+
+           <form action="/admin/logout"
+      method="POST"
+      class="admin-logout-form">
+
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <button type="submit" class="logout-link">
+        Logout
+    </button>
+
+</form>
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="admin-container">
+
+        <div class="dashboard-header">
+
+            <div>
+                <p class="dashboard-label">
+                    BUSINESS MANAGEMENT
+                </p>
+
+                <h1>Edit Business</h1>
+
+                <p class="dashboard-subtitle">
+                    Update your existing business information.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- EDIT FORM -->
+
+        <div class="history-card add-business-card">
+
+            <form
+                action="/admin/edit-business/<%= business.id %>"
+                method="POST"
+            >
+             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+
+                <h2>Business Details</h2>
+
+                <p class="form-section-description">
+                    Modify the details of your business.
+                </p>
+
+
+                <!-- BUSINESS NAME -->
+
+                <div class="form-group">
+
+                    <label for="businessName">
+                        Business Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="businessName"
+                        name="businessName"
+                        value="<%= business.name %>"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- BUSINESS TYPE -->
+
+                <div class="form-group">
+
+                    <label for="businessType">
+                        Business Type
+                    </label>
+
+                    <input
+                        type="text"
+                        id="businessType"
+                        name="businessType"
+                        value="<%= business.type %>"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ADDRESS -->
+
+                <div class="form-group">
+
+                    <label for="address">
+                        Address
+                    </label>
+
+                    <input
+                        type="text"
+                        id="address"
+                        name="address"
+                        value="<%= business.address %>"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="form-actions">
+
+                    <a
+                        href="/admin/dashboard"
+                        class="cancel-btn"
+                    >
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="create-business-btn"
+                    >
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

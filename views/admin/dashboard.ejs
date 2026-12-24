@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - QueueLess</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body class="admin-page">
+
+
+    <!-- ADMIN NAVBAR -->
+
+    <nav class="admin-navbar">
+
+        <div class="admin-logo">
+
+            QueueLess <span>Admin</span>
+
+        </div>
+
+
+        <div class="admin-nav-links">
+
+            <a href="/">Home</a>
+
+            <form
+                action="/admin/logout"
+                method="POST"
+                class="admin-logout-form"
+            >
+
+                <input
+                    type="hidden"
+                    name="_csrf"
+                    value="<%= csrfToken %>"
+                >
+
+                <button
+                    type="submit"
+                    class="logout-link"
+                >
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="admin-container">
+
+
+        <!-- DASHBOARD HEADER -->
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <p class="dashboard-label">
+                    ADMIN PANEL
+                </p>
+
+                <h1>Dashboard</h1>
+
+                <p class="dashboard-subtitle">
+                    Manage your services and queues in real time.
+                </p>
+
+            </div>
+
+            <a
+                href="/admin/add-business"
+                class="add-business-btn"
+            >
+                + Add Business
+            </a>
+
+        </div>
+
+
+        <!-- QUEUE CONTAINER -->
+
+        <div class="queue-container">
+
+            <% if (queues.length === 0) { %>
+
+                <div class="empty-history">
+
+                    <h2>No Businesses Yet</h2>
+
+                    <p>
+                        Add your first business to start managing queues.
+                    </p>
+
+                    <br>
+
+                    <a
+                        href="/admin/add-business"
+                        class="add-business-btn"
+                    >
+                        + Add Your First Business
+                    </a>
+
+                </div>
+
+            <% } %>
+
+
+            <% queues.forEach(queue => { %>
+
+                <div class="queue-card">
+
+
+                    <!-- CARD HEADER -->
+
+                    <div class="queue-card-header">
+
+                        <div>
+
+                            <h2>
+                                <%= queue.business_name %>
+                            </h2>
+
+                            <h3>
+                                <%= queue.service_name %>
+                            </h3>
+
+                        </div>
+
+                        <span class="active-badge">
+                            ACTIVE
+                        </span>
+
+                    </div>
+
+
+                    <!-- SERVICE INFORMATION -->
+
+                    <div class="service-info">
+
+                        <div>
+
+                            <span>Average Time</span>
+
+                            <strong>
+                                <%= queue.avg_time %> min
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Last Token</span>
+
+                            <strong>
+                                #<%= queue.last_token %>
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CURRENT TOKEN -->
+
+                    <div class="current-token">
+
+                        <p>Currently Serving</p>
+
+                        <% if (queue.serving_token != null) { %>
+
+                            <h1>
+                                #<%= queue.serving_token %>
+                            </h1>
+
+                            <span class="serving-text">
+                                Service in progress
+                            </span>
+
+                        <% } else { %>
+
+                            <h1>—</h1>
+
+                            <span class="idle-text">
+                                No active service
+                            </span>
+
+                        <% } %>
+
+                    </div>
+
+
+                    <!-- QUEUE STATISTICS -->
+
+                    <div class="queue-statistics">
+
+                        <div class="queue-stat waiting-stat">
+
+                            <span>Waiting</span>
+
+                            <h3>
+                                <%= queue.waiting_count %>
+                            </h3>
+
+                        </div>
+
+
+                        <div class="queue-stat completed-stat">
+
+                            <span>Completed</span>
+
+                            <h3>
+                                <%= queue.completed_count %>
+                            </h3>
+
+                        </div>
+
+
+                        <div class="queue-stat skipped-stat">
+
+                            <span>Skipped</span>
+
+                            <h3>
+                                <%= queue.skipped_count %>
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="queue-actions">
+
+                        <% if (queue.serving_token != null) { %>
+
+
+                            <!-- NEXT TOKEN / COMPLETE SERVICE -->
+
+                            <form
+                                action="/admin/next/<%= queue.queue_id %>"
+                                method="POST"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="_csrf"
+                                    value="<%= csrfToken %>"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="expectedToken"
+                                    value="<%= queue.serving_token %>"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="next-btn"
+                                >
+
+                                    <% if (queue.waiting_count > 0) { %>
+
+                                        Next Token
+
+                                    <% } else { %>
+
+                                        Complete Service
+
+                                    <% } %>
+
+                                </button>
+
+                            </form>
+
+
+                            <!-- SKIP TOKEN -->
+
+                            <form
+                                action="/admin/skip/<%= queue.queue_id %>"
+                                method="POST"
+                                data-confirm="Skip this customer?"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="_csrf"
+                                    value="<%= csrfToken %>"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="expectedToken"
+                                    value="<%= queue.serving_token %>"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="skip-btn"
+                                >
+                                    Skip Token
+                                </button>
+
+                            </form>
+
+
+                        <% } else if (queue.waiting_count > 0) { %>
+
+
+                            <!-- START SERVICE -->
+
+                            <form
+                                action="/admin/next/<%= queue.queue_id %>"
+                                method="POST"
+                                class="full-action"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="_csrf"
+                                    value="<%= csrfToken %>"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="expectedToken"
+                                    value="0"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="start-service-btn"
+                                >
+                                    Start Service
+                                </button>
+
+                            </form>
+
+
+                        <% } else { %>
+
+
+                            <!-- EMPTY QUEUE -->
+
+                            <button
+                                type="button"
+                                class="queue-empty-btn"
+                                disabled
+                            >
+                                ✓ Queue Empty
+                            </button>
+
+                        <% } %>
+
+
+                        <!-- HISTORY -->
+
+                        <a
+                            href="/admin/history/<%= queue.queue_id %>"
+                            class="history-btn"
+                        >
+                            HISTORY
+                        </a>
+
+
+                        <!-- MANAGE BUSINESS -->
+
+                        <a
+                            href="/admin/manage-business/<%= queue.queue_id %>"
+                            class="manage-btn"
+                        >
+                            MANAGE
+                        </a>
+
+                    </div>
+
+                </div>
+
+            <% }); %>
+
+        </div>
+
+    </main>
+
+
+    <!-- EXTERNAL JAVASCRIPT -->
+
+    <script src="/js/confirmations.js" defer></script>
+
+</body>
+
+</html>

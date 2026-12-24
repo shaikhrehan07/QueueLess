@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>QueueLess - Skip the Line</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body class="home-page">
+
+    <!-- NAVBAR -->
+
+    <!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        QueueLess
+    </div>
+
+    <div class="customer-nav-actions">
+
+        <% if (currentUser && currentUser.role === "user") { %>
+
+            <a href="/" class="customer-home-link">
+                Home
+            </a>
+
+            <a href="/my-tokens" class="customer-my-tokens-btn">
+                My Tokens
+            </a>
+            <a href="/profile" class="customer-profile-btn">
+    My Profile
+</a>
+
+            <span class="customer-welcome">
+                Hi, <%= currentUser.name %>
+            </span>
+
+            <form action="/logout" method="POST">
+
+                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+
+                <button type="submit" class="customer-logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        <% } else if (currentUser && currentUser.role === "admin") { %>
+
+            <a href="/admin/dashboard" class="customer-login-btn">
+                Admin Dashboard
+            </a>
+
+        <% } else { %>
+
+            <a href="/login" class="customer-login-btn">
+                Login
+            </a>
+
+            <a href="/register" class="customer-register-btn">
+                Register
+            </a>
+
+        <% } %>
+
+    </div>
+
+</nav>
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <h1>Skip the Line. Save Your Time.</h1>
+
+        <p>
+            Join queues online, track your token in real time
+            and avoid unnecessary waiting.
+        </p>
+
+        <a href="#businesses" class="hero-btn">
+            Explore Businesses
+        </a>
+
+    </section>
+
+
+    <!-- BUSINESS SECTION -->
+
+    <section class="business-section" id="businesses">
+
+        <h2>Available Businesses</h2>
+
+        <p>
+            Select a business to explore its services
+            and join a queue.
+        </p>
+
+        <div class="business-container">
+
+            <% if (businesses.length === 0) { %>
+
+                <div class="empty-businesses">
+
+                    <h3>No Businesses Available</h3>
+
+                    <p>Please check again later.</p>
+
+                </div>
+
+            <% } %>
+
+
+            <% businesses.forEach(business => { %>
+
+                <div class="business-card">
+
+                    <span class="business-type">
+                        <%= business.type %>
+                    </span>
+
+                    <h3>
+                        <%= business.name %>
+                    </h3>
+
+                    <p>
+                        📍 <%= business.address %>
+                    </p>
+
+                    <a href="/services/<%= business.id %>"
+                        class="view-services-btn">
+
+                        View Services
+
+                    </a>
+
+                </div>
+
+            <% }); %>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            &copy; <%= new Date().getFullYear() %>
+            QueueLess. All Rights Reserved.
+        </p>
+
+        <p>Skip the Line. Save Your Time.</p>
+
+    </footer>
+
+</body>
+
+</html>

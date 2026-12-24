@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Services - QueueLess</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body class="services-page">
+
+    <!-- NAVBAR -->
+
+    <nav class="customer-navbar">
+
+    <div class="customer-logo">
+        QueueLess
+    </div>
+
+    <div class="customer-nav-actions">
+
+        <a href="/">Home</a>
+
+        <a href="/my-tokens" class="customer-my-tokens-btn">
+            My Tokens
+        </a>
+
+        <a href="/profile" class="customer-profile-btn">
+            My Profile
+        </a>
+
+    </div>
+
+</nav>
+
+    <!-- BUSINESS HEADER -->
+
+    <section class="services-hero">
+
+        <div class="services-hero-content">
+
+            <div class="services-breadcrumb">
+
+                <a href="/">Home</a>
+
+                <span>/</span>
+
+                <span>Services</span>
+
+            </div>
+
+            <div class="services-business-header">
+
+                <div class="services-business-icon">
+                    🏢
+                </div>
+
+                <div>
+
+                    <% if (services.length > 0) { %>
+
+                        <h1>
+                            <%= services[0].business_name %>
+                        </h1>
+
+                        <p>
+                            Choose a service and join the virtual queue.
+                        </p>
+
+                    <% } else { %>
+
+                        <h1>No Services Available</h1>
+
+                        <p>
+                            This business currently has no services.
+                        </p>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="services-main">
+
+        <div class="services-section-header">
+
+            <div>
+
+                <h2>Available Services</h2>
+
+                <p>Select the service you need.</p>
+
+            </div>
+
+            <span class="services-count">
+
+                <%= services.length %>
+
+                <%= services.length === 1 ? "Service" : "Services" %>
+
+            </span>
+
+        </div>
+
+
+        <!-- SERVICE CARDS -->
+
+        <div class="services-grid">
+
+            <% services.forEach(service => { %>
+
+                <div class="ql-service-card">
+
+                    <div class="ql-service-card-top">
+
+                        <div class="ql-service-icon">
+                            📋
+                        </div>
+
+                        <span class="ql-service-badge">
+                            SERVICE
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        <%= service.name %>
+                    </h3>
+
+
+                    <!-- SERVICE TIME -->
+
+                    <div class="ql-service-duration">
+
+                        <div class="ql-duration-icon">
+                            ⏱
+                        </div>
+
+                        <div>
+
+                            <p>Average service duration</p>
+
+                            <strong>
+                                <%= service.avg_time %> minutes
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- JOIN QUEUE -->
+
+                    <% if (service.active_token != null) { %>
+
+    <div class="active-token-info">
+        ✓ Already joined — Token #<%= service.active_token %>
+    </div>
+
+    <a href="/queue/status/<%= service.queue_id %>/<%= service.active_token %>"
+       class="ql-view-token-btn">
+
+        🎟 View My Token →
+
+    </a>
+
+<% } else if (currentUser && currentUser.role === "user") { %>
+
+    <form action="/queue/<%= service.id %>" method="POST">
+         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+
+        <button type="submit" class="ql-join-btn">
+            🎟 Join Queue →
+        </button>
+
+    </form>
+
+<% } else if (!currentUser) { %>
+
+    <a href="/login" class="ql-login-join-btn">
+        Login to Join Queue →
+    </a>
+
+<% } else { %>
+
+    <p class="ql-service-note">
+        Only customers can join queues.
+    </p>
+
+<% } %>
+                    <p class="ql-service-note">
+
+                        Get your token and track your turn online.
+
+                    </p>
+
+                </div>
+
+            <% }); %>
+
+
+            <!-- EMPTY SERVICES -->
+
+            <% if (services.length === 0) { %>
+
+                <div class="ql-empty-services">
+
+                    <div>📋</div>
+
+                    <h3>No Services Found</h3>
+
+                    <p>Please check again later.</p>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+
+        <!-- BACK BUTTON -->
+
+        <a href="/" class="services-back-btn">
+
+            ← Back to Businesses
+
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="services-footer">
+
+        <p>
+
+            &copy; <%= new Date().getFullYear() %>
+            QueueLess. All Rights Reserved.
+
+        </p>
+
+        <p>Skip the Line. Save Your Time.</p>
+
+    </footer>
+
+</body>
+
+</html>
