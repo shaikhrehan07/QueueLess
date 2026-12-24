@@ -520,7 +520,7 @@ Monitor queues, manage customer tokens, and view queue statistics.
 Manage businesses, services, and their associated queues.
 
 ![Business Management](screenshots/manage-business.png)
-
+ 
 ## 🚀 Deployment Status
 
 The project is currently being prepared for cloud deployment.
