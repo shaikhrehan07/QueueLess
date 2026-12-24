@@ -14,9 +14,12 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 const db = require("./config/db");
-const dbConfig = require("./config/dbConfig");
+const queueDb = require("./config/queueDb");
 
 const isProduction = process.env.NODE_ENV === "production";
+if (isProduction) {
+    app.set("trust proxy", 1);
+}
 
 
 // =========================================
@@ -26,36 +29,24 @@ const isProduction = process.env.NODE_ENV === "production";
 // MYSQL SESSION STORE
 // =========================================
 
-const sessionStore = new MySQLStore({
+const sessionStore = new MySQLStore(
+    {
+        createDatabaseTable: false,
+        clearExpired: true,
+        checkExpirationInterval: 15 * 60 * 1000,
+        expiration: 24 * 60 * 60 * 1000,
 
-    ...dbConfig,
-
-    createDatabaseTable: true,
-
-    clearExpired: true,
-
-    checkExpirationInterval: 15 * 60 * 1000,
-
-    expiration: 24 * 60 * 60 * 1000,
-
-    schema: {
-
-        tableName: "sessions",
-
-        columnNames: {
-
-            session_id: "session_id",
-
-            expires: "expires",
-
-            data: "data"
-
+        schema: {
+            tableName: "sessions",
+            columnNames: {
+                session_id: "session_id",
+                expires: "expires",
+                data: "data"
+            }
         }
-
-    }
-
-});
-
+    },
+    queueDb.promise()
+);
 
 // =========================================
 // SECURITY HEADERS
@@ -188,24 +179,31 @@ app.use("/admin", adminRoutes);
 // START SERVER AFTER SESSION STORE IS READY
 // =========================================
 
-sessionStore.onReady()
+async function startServer() {
+    try {
+        // Verify database connectivity
+        await queueDb.promise().query("SELECT 1");
 
-    .then(() => {
+        console.log("Database Connection Verified");
 
-        console.log("MySQL Session Store Connected Successfully");
+        // Verify sessions table accessibility
+        await queueDb.promise().query(
+            "SELECT 1 FROM sessions LIMIT 1"
+        );
 
-        app.listen(port, () => {
+        // Wait for session store initialization
+        await sessionStore.onReady();
 
+        console.log("MySQL Session Store Ready");
+
+        app.listen(port, "0.0.0.0", () => {
             console.log(`Server started at port number ${port}`);
-
         });
 
-    })
-
-    .catch((err) => {
-
-        console.error("Session Store Connection Failed:", err);
-
+    } catch (err) {
+        console.error("Server Startup Failed:", err.message);
         process.exit(1);
+    }
+}
 
-    });
+startServer();
