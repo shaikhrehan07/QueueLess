@@ -523,9 +523,14 @@ Manage businesses, services, and their associated queues.
  
 ## 🚀 Deployment Status
 
-The project is currently being prepared for cloud deployment.
+## 🌐 Live Demo
 
-A live application link will be added after successful deployment and production testing.
+QueueLess is deployed on Railway and accessible online.
+
+🔗 **Live Website:** [Launch QueueLess](https://queueless-production-0d2750b2.up.railway.app)
+
+> The application is currently hosted using Railway trial credits. Availability may depend on hosting limits.
+
 
 ## 🔮 Future Enhancements
 
